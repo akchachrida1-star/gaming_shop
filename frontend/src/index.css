@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens (light theme).
+ * Each --color-* becomes utilities: bg-surface, text-text-primary, border-border...
+ * Use these names everywhere instead of raw colors (no bg-slate-*, text-indigo-*).
+ */
+@theme {
+  /* Surfaces */
+  --color-background: #F4F6FA;      /* page */
+  --color-surface: #FFFFFF;         /* cards, navbar, inputs */
+  --color-surface-muted: #EDF0F6;   /* placeholders, hover rows, skeletons */
+
+  /* Brand */
+  --color-primary: #6D5CE8;         /* buttons, fills, icons */
+  --color-primary-hover: #5946D2;   /* hover + text links (passes AA as small text) */
+  --color-primary-soft: #EFEDFD;    /* tinted backgrounds, selected states */
+
+  /* Text */
+  --color-text-primary: #172033;
+  --color-text-secondary: #64748B;
+
+  /* Lines */
+  --color-border: #E2E8F0;          /* card/section dividers */
+  --color-border-strong: #8190A5;   /* form fields: 3:1 against white (WCAG 1.4.11) */
+
+  /* Status. The plain color is for fills/icons; *-text is for small text on *-soft (AA) */
+  --color-success: #16A34A;
+  --color-success-soft: #DCFCE7;
+  --color-success-text: #15803D;
+  --color-danger: #DC2626;
+  --color-danger-soft: #FEE2E2;
+  --color-danger-text: #B91C1C;
+  --color-warning-soft: #FEF3C7;
+  --color-warning-text: #B45309;
+
+  /* Shape + depth */
+  --radius-card: 0.75rem;
+  --shadow-card: 0 1px 2px rgb(23 32 51 / 0.05), 0 1px 3px rgb(23 32 51 / 0.07);
+  --shadow-card-hover: 0 4px 12px rgb(23 32 51 / 0.1);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+
+  /* One consistent keyboard focus ring for every interactive element */
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
