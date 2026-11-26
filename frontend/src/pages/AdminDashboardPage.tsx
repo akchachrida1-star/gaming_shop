@@ -64,7 +64,7 @@ export function AdminDashboardPage() {
           <StatCard label="Delivered" value={stats.byStatus.delivered} to="/admin/orders?status=delivered" />
           <StatCard label="Cancelled" value={stats.byStatus.cancelled} to="/admin/orders?status=cancelled" />
           <StatCard label="Products" value={stats.productTotal} to="/admin/products" />
-          <StatCard label="Accounts" value={stats.userTotal} />
+          <StatCard label="Accounts" value={stats.userTotal} to="/admin/users" />
         </div>
         <p className="mt-3 text-xs text-text-secondary">
           Counts only: the API has no revenue or sales statistics yet.

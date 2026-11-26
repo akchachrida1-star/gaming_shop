@@ -4,9 +4,8 @@ import { isAxiosError } from 'axios'
 import { clearToken, getToken, setToken, UNAUTHORIZED_EVENT } from '../../../lib/token'
 import * as authApi from '../api/auth.api'
 import type { LoginPayload, RegisterPayload } from '../types/auth.types'
+import { ME_KEY } from '../hooks/authKeys'
 import { AuthContext, type AuthContextValue } from './AuthContext'
-
-const ME_KEY = ['auth', 'me'] as const
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient()

@@ -8,6 +8,7 @@ import { AdminInventoryPage } from '../../pages/AdminInventoryPage'
 import { AdminOrderDetailsPage } from '../../pages/AdminOrderDetailsPage'
 import { AdminOrdersPage } from '../../pages/AdminOrdersPage'
 import { AdminPlatformsPage } from '../../pages/AdminPlatformsPage'
+import { AdminUsersPage } from '../../pages/AdminUsersPage'
 import { AdminProductFormPage } from '../../pages/AdminProductFormPage'
 import { AdminProductsPage } from '../../pages/AdminProductsPage'
 import { CartPage } from '../../pages/CartPage'
@@ -20,6 +21,7 @@ import { OrderSuccessPage } from '../../pages/OrderSuccessPage'
 import { OrdersPage } from '../../pages/OrdersPage'
 import { ProductDetailsPage } from '../../pages/ProductDetailsPage'
 import { ProductsPage } from '../../pages/ProductsPage'
+import { ProfilePage } from '../../pages/ProfilePage'
 import { RegisterPage } from '../../pages/RegisterPage'
 import { TrackOrderPage } from '../../pages/TrackOrderPage'
 import { ProtectedRoute } from './ProtectedRoute'
@@ -41,6 +43,7 @@ export function AppRoutes() {
 
         {/* Logged-in pages */}
         <Route element={<ProtectedRoute />}>
+          <Route path="profile" element={<ProfilePage />} />
           <Route path="orders" element={<OrdersPage />} />
           <Route path="orders/:orderId" element={<OrderDetailsPage />} />
         </Route>
@@ -59,6 +62,7 @@ export function AppRoutes() {
             <Route path="categories" element={<AdminCategoriesPage />} />
             <Route path="brands" element={<AdminBrandsPage />} />
             <Route path="platforms" element={<AdminPlatformsPage />} />
+            <Route path="users" element={<AdminUsersPage />} />
           </Route>
         </Route>
 

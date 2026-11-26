@@ -9,6 +9,7 @@ const LINKS = [
   { to: '/admin/categories', label: 'Categories' },
   { to: '/admin/brands', label: 'Brands' },
   { to: '/admin/platforms', label: 'Platforms' },
+  { to: '/admin/users', label: 'Accounts' },
 ]
 
 function linkClass({ isActive }: { isActive: boolean }) {

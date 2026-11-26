@@ -43,7 +43,7 @@ function CartLink() {
   )
 }
 
-function NavLinks() {
+function NavLinks({ showProfile = false }: { showProfile?: boolean }) {
   const { isAuthenticated, isAdmin } = useAuth()
   return (
     <>
@@ -58,6 +58,11 @@ function NavLinks() {
       <NavLink to="/track" className={navLinkClass}>
         Track order
       </NavLink>
+      {showProfile && isAuthenticated && (
+        <NavLink to="/profile" className={navLinkClass}>
+          Profile
+        </NavLink>
+      )}
       {isAdmin && (
         <NavLink to="/admin" className={navLinkClass}>
           Admin
@@ -89,9 +94,12 @@ export function Navbar() {
           <CartLink />
           {isLoading ? null : isAuthenticated && user ? (
             <>
-              <span className="hidden text-sm text-text-secondary sm:inline">
+              <Link
+                to="/profile"
+                className="hidden text-sm text-text-secondary hover:text-text-primary sm:inline"
+              >
                 Hi, <span className="font-medium text-text-primary">{user.username}</span>
-              </span>
+              </Link>
               <Button variant="secondary" size="sm" className="whitespace-nowrap" onClick={logout}>
                 Log out
               </Button>
@@ -119,7 +127,7 @@ export function Navbar() {
       </div>
       {/* phones: the links do not fit next to the logo, so they get their own row */}
       <nav className="flex items-center gap-5 overflow-x-auto border-t border-border px-4 py-2 sm:hidden">
-        <NavLinks />
+        <NavLinks showProfile />
       </nav>
     </header>
   )

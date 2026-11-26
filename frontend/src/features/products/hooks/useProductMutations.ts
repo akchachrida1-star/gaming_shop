@@ -9,6 +9,8 @@ import {
   updateGameDetail,
   updateProduct,
   updateProductImage,
+  uploadProductImage,
+  type ImageUploadOptions,
 } from '../api/products.admin.api'
 import type {
   GameDetailPayload,
@@ -51,6 +53,15 @@ export function useAddProductImage() {
   return useMutation({
     mutationFn: ({ productId, payload }: { productId: number; payload: ProductImagePayload }) =>
       addProductImage(productId, payload),
+    onSuccess: invalidate,
+  })
+}
+
+export function useUploadProductImage() {
+  const invalidate = useInvalidateProducts()
+  return useMutation({
+    mutationFn: (v: { productId: number; file: File; options: ImageUploadOptions }) =>
+      uploadProductImage(v.productId, v.file, v.options),
     onSuccess: invalidate,
   })
 }

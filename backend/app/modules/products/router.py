@@ -3,8 +3,9 @@ from dataclasses import asdict, dataclass
 from decimal import Decimal
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Query, Response, status
+from fastapi import APIRouter, Depends, File, Form, Query, Response, UploadFile, status
 
+from app.common import storage
 from app.common.pagination import Page, PageParams
 from app.core.dependencies import DbSession, get_current_admin
 from app.modules.products import service
@@ -92,7 +93,8 @@ def update_product(product_id: int, data: ProductUpdate, db: DbSession):
 
 @router.delete("/{product_id}", status_code=status.HTTP_204_NO_CONTENT, dependencies=admin_only)
 def delete_product(product_id: int, db: DbSession):
-    service.delete_product(db, product_id)
+    for url in service.delete_product(db, product_id):
+        storage.delete_stored_file(url)
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
@@ -109,6 +111,39 @@ def add_image(product_id: int, data: ProductImageCreate, db: DbSession):
     return service.add_image(db, product_id, data)
 
 
+@router.post(
+    "/{product_id}/images/upload",
+    response_model=ProductImageRead,
+    status_code=status.HTTP_201_CREATED,
+    dependencies=admin_only,
+)
+def upload_image(
+    product_id: int,
+    db: DbSession,
+    file: Annotated[UploadFile, File(description="JPEG, PNG or WebP, max 5 MB")],
+    alt_text: Annotated[str | None, Form(max_length=255)] = None,
+    is_primary: Annotated[bool, Form()] = False,
+    display_order: Annotated[int, Form(ge=0)] = 0,
+):
+    """Upload an image file for a product (multipart/form-data)."""
+    service.get_product(db, product_id, include_inactive=True)  # 404 before anything is written
+    url = storage.save_product_image(file)
+    try:
+        return service.add_image(
+            db,
+            product_id,
+            ProductImageCreate(
+                image_url=url,
+                alt_text=alt_text or None,
+                is_primary=is_primary,
+                display_order=display_order,
+            ),
+        )
+    except Exception:
+        storage.delete_stored_file(url)  # no orphan file if the database refused the row
+        raise
+
+
 @router.patch(
     "/{product_id}/images/{image_id}", response_model=ProductImageRead, dependencies=admin_only
 )
@@ -122,5 +157,5 @@ def update_image(product_id: int, image_id: int, data: ProductImageUpdate, db: D
     dependencies=admin_only,
 )
 def delete_image(product_id: int, image_id: int, db: DbSession):
-    service.delete_image(db, product_id, image_id)
+    storage.delete_stored_file(service.delete_image(db, product_id, image_id))
     return Response(status_code=status.HTTP_204_NO_CONTENT)

@@ -1,7 +1,9 @@
 # app/main.py
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
+from app.common.storage import UPLOAD_ROOT
 from app.core.exceptions import register_exception_handlers
 from app.modules.brands.router import router as brands_router
 from app.modules.carts.router import router as carts_router
@@ -27,6 +29,10 @@ app.add_middleware(
 )
 
 register_exception_handlers(app)
+
+# Uploaded product images: GET /uploads/products/<file>
+UPLOAD_ROOT.mkdir(parents=True, exist_ok=True)
+app.mount("/uploads", StaticFiles(directory=UPLOAD_ROOT), name="uploads")
 
 # Auth path must stay "/auth/login": it is the tokenUrl in core/dependencies.py
 for r in (

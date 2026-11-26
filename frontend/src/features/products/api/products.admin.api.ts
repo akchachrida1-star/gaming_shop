@@ -54,6 +54,27 @@ export async function addProductImage(
   return data
 }
 
+export interface ImageUploadOptions {
+  alt_text: string | null
+  is_primary: boolean
+  display_order: number
+}
+
+/** multipart/form-data: Axios sets the Content-Type (with its boundary) by itself for FormData. */
+export async function uploadProductImage(
+  productId: number,
+  file: File,
+  options: ImageUploadOptions,
+): Promise<ProductImage> {
+  const form = new FormData()
+  form.append('file', file)
+  if (options.alt_text) form.append('alt_text', options.alt_text)
+  form.append('is_primary', String(options.is_primary))
+  form.append('display_order', String(options.display_order))
+  const { data } = await api.post<ProductImage>(`/products/${productId}/images/upload`, form)
+  return data
+}
+
 export async function updateProductImage(
   productId: number,
   imageId: number,

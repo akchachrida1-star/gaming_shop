@@ -155,12 +155,15 @@ def update_product(db: Session, product_id: int, data: ProductUpdate) -> Product
     return get_product(db, product_id, include_inactive=True)
 
 
-def delete_product(db: Session, product_id: int) -> None:
+def delete_product(db: Session, product_id: int) -> list[str]:
     """Hard delete. Past orders are safe: OrderItem keeps its own name/SKU/price snapshot.
-    To just hide a product, set is_active=False instead."""
+    To just hide a product, set is_active=False instead.
+    Returns the image URLs so the router can remove uploaded files once the row is gone."""
     product = get_product(db, product_id, include_inactive=True)
+    urls = [image.image_url for image in product.images]
     db.delete(product)
     commit(db, "Product cannot be deleted")
+    return urls
 
 
 # ---------------------------------------------------------------- images
@@ -234,8 +237,10 @@ def update_image(
     return image
 
 
-def delete_image(db: Session, product_id: int, image_id: int) -> None:
+def delete_image(db: Session, product_id: int, image_id: int) -> str:
+    """Returns the deleted image's URL so the router can remove the uploaded file."""
     image = _get_image(db, product_id, image_id)
+    url = image.image_url
     was_primary = image.is_primary
     db.delete(image)
     db.flush()
@@ -250,3 +255,4 @@ def delete_image(db: Session, product_id: int, image_id: int) -> None:
         if next_image is not None:
             next_image.is_primary = True
     commit(db)
+    return url
