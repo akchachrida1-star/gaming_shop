@@ -68,3 +68,18 @@ export interface Order extends DeliveryInfo, OrderSummary {
   items: OrderItem[]
   payments: Payment[]
 }
+
+// ---------- admin ----------
+
+export interface AdminOrderListParams {
+  status?: OrderStatus
+  /** Searches order number, customer name and email. */
+  q?: string
+  skip?: number
+  limit?: number
+}
+
+export interface PaymentStatusPayload {
+  status: PaymentStatus
+  transaction_reference?: string | null
+}

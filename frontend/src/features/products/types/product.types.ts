@@ -65,3 +65,36 @@ export interface ProductListParams extends ProductFilterValues {
   skip?: number
   limit?: number
 }
+
+// ---------- admin payloads (exactly what POST/PATCH /products, /images and /game-details accept) ----------
+
+export interface ProductPayload {
+  name: string
+  description: string | null
+  sku: string
+  /** Decimal as a string ("599.90"), the same way the API returns it. */
+  price: string
+  stock_quantity: number
+  category_id: number
+  brand_id: number | null
+  is_active: boolean
+}
+
+export interface ProductImagePayload {
+  image_url: string
+  is_primary: boolean
+  display_order: number
+  alt_text: string | null
+}
+
+export type ProductImageUpdatePayload = Partial<ProductImagePayload>
+
+export interface GameDetailPayload {
+  platform_id: number
+  publisher: string | null
+  developer: string | null
+  genre: string | null
+  /** ISO date ("2024-05-17") or null. */
+  release_date: string | null
+  edition: string
+}

@@ -1,10 +1,10 @@
 import { useState } from 'react'
-import { Button } from '../../../../components/ui/Button'
-import { Input } from '../../../../components/ui/Input'
-import { Select } from '../../../../components/ui/Select'
-import { Textarea } from '../../../../components/ui/Textarea'
-import type { Brand } from '../../../brands/types/brand.types'
-import type { FlatCategory } from '../../../categories/utils'
+import { Button } from '../../../components/ui/Button'
+import { Input } from '../../../components/ui/Input'
+import { Select } from '../../../components/ui/Select'
+import { Textarea } from '../../../components/ui/Textarea'
+import type { Brand } from '../../brands/types/brand.types'
+import type { FlatCategory } from '../../categories/utils'
 import {
   validateProduct,
   type ProductFormErrors,

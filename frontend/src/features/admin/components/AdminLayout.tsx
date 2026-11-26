@@ -2,8 +2,13 @@ import { NavLink, Outlet } from 'react-router-dom'
 import { cn } from '../../../lib/utils'
 
 const LINKS = [
+  { to: '/admin/dashboard', label: 'Dashboard' },
+  { to: '/admin/orders', label: 'Orders' },
   { to: '/admin/products', label: 'Products' },
   { to: '/admin/inventory', label: 'Inventory' },
+  { to: '/admin/categories', label: 'Categories' },
+  { to: '/admin/brands', label: 'Brands' },
+  { to: '/admin/platforms', label: 'Platforms' },
 ]
 
 function linkClass({ isActive }: { isActive: boolean }) {

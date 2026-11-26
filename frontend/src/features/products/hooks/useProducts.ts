@@ -9,6 +9,10 @@ export const productKeys = {
   list: (params: ProductListParams) => [...productKeys.lists(), params] as const,
   details: () => [...productKeys.all, 'detail'] as const,
   detail: (id: number) => [...productKeys.details(), id] as const,
+  // admin views (include inactive products). Under `all`, so any product change refreshes everything.
+  adminLists: () => [...productKeys.all, 'admin-list'] as const,
+  adminList: (params: ProductListParams) => [...productKeys.adminLists(), params] as const,
+  adminDetail: (id: number) => [...productKeys.all, 'admin-detail', id] as const,
 }
 
 export function useProducts(params: ProductListParams) {

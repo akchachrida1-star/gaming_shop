@@ -1,7 +1,13 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { AdminLayout } from '../../features/admin/components/AdminLayout'
 import { MainLayout } from '../../components/layout/MainLayout'
+import { AdminBrandsPage } from '../../pages/AdminBrandsPage'
+import { AdminCategoriesPage } from '../../pages/AdminCategoriesPage'
+import { AdminDashboardPage } from '../../pages/AdminDashboardPage'
 import { AdminInventoryPage } from '../../pages/AdminInventoryPage'
+import { AdminOrderDetailsPage } from '../../pages/AdminOrderDetailsPage'
+import { AdminOrdersPage } from '../../pages/AdminOrdersPage'
+import { AdminPlatformsPage } from '../../pages/AdminPlatformsPage'
 import { AdminProductFormPage } from '../../pages/AdminProductFormPage'
 import { AdminProductsPage } from '../../pages/AdminProductsPage'
 import { CartPage } from '../../pages/CartPage'
@@ -16,7 +22,7 @@ import { ProductDetailsPage } from '../../pages/ProductDetailsPage'
 import { ProductsPage } from '../../pages/ProductsPage'
 import { RegisterPage } from '../../pages/RegisterPage'
 import { TrackOrderPage } from '../../pages/TrackOrderPage'
-import { ProtectedRoute } from '../router/ProtectedRoute'
+import { ProtectedRoute } from './ProtectedRoute'
 
 export function AppRoutes() {
   return (
@@ -42,11 +48,17 @@ export function AppRoutes() {
         {/* Admin only (the API checks the role too: this guard is just the friendly side) */}
         <Route element={<ProtectedRoute requireAdmin />}>
           <Route path="admin" element={<AdminLayout />}>
-            <Route index element={<Navigate to="products" replace />} />
+            <Route index element={<Navigate to="dashboard" replace />} />
+            <Route path="dashboard" element={<AdminDashboardPage />} />
+            <Route path="orders" element={<AdminOrdersPage />} />
+            <Route path="orders/:orderId" element={<AdminOrderDetailsPage />} />
             <Route path="products" element={<AdminProductsPage />} />
             <Route path="products/new" element={<AdminProductFormPage />} />
             <Route path="products/:productId" element={<AdminProductFormPage />} />
             <Route path="inventory" element={<AdminInventoryPage />} />
+            <Route path="categories" element={<AdminCategoriesPage />} />
+            <Route path="brands" element={<AdminBrandsPage />} />
+            <Route path="platforms" element={<AdminPlatformsPage />} />
           </Route>
         </Route>
 

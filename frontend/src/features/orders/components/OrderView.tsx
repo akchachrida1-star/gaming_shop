@@ -1,6 +1,7 @@
+import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { formatPrice } from '../../../lib/utils'
-import type { Order } from '../types/order.types'
+import type { Order, Payment } from '../types/order.types'
 import { formatDateTime, ORDER_STATUS_LABEL, ORDER_STEPS, PAYMENT_METHOD_LABEL } from '../utils'
 import { OrderStatusBadge, PaymentStatusBadge } from './StatusBadge'
 
@@ -43,7 +44,13 @@ function Progress({ status }: { status: Order['status'] }) {
 }
 
 /** Read-only view of an order: used for "my order" pages and for guest tracking. */
-export function OrderView({ order }: { order: Order }) {
+interface OrderViewProps {
+  order: Order
+  /** Admin screens add their buttons under each payment. */
+  paymentActions?: (payment: Payment) => ReactNode
+}
+
+export function OrderView({ order, paymentActions }: OrderViewProps) {
   return (
     <div className="space-y-6">
       <section className="space-y-4 rounded-card border border-border bg-surface p-5 shadow-card">
@@ -110,15 +117,23 @@ export function OrderView({ order }: { order: Order }) {
           ) : (
             <ul className="space-y-3">
               {order.payments.map((payment) => (
-                <li key={payment.id} className="flex items-start justify-between gap-3 text-sm">
-                  <div>
-                    <p className="font-medium">{PAYMENT_METHOD_LABEL[payment.method]}</p>
-                    <p className="text-xs text-text-secondary">{formatDateTime(payment.created_at)}</p>
+                <li key={payment.id} className="text-sm">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="font-medium">{PAYMENT_METHOD_LABEL[payment.method]}</p>
+                      <p className="text-xs text-text-secondary">{formatDateTime(payment.created_at)}</p>
+                      {payment.transaction_reference && (
+                        <p className="break-all text-xs text-text-secondary">
+                          Ref. {payment.transaction_reference}
+                        </p>
+                      )}
+                    </div>
+                    <div className="text-right">
+                      <PaymentStatusBadge status={payment.status} />
+                      <p className="mt-1 font-semibold">{formatPrice(payment.amount)}</p>
+                    </div>
                   </div>
-                  <div className="text-right">
-                    <PaymentStatusBadge status={payment.status} />
-                    <p className="mt-1 font-semibold">{formatPrice(payment.amount)}</p>
-                  </div>
+                  {paymentActions?.(payment)}
                 </li>
               ))}
             </ul>

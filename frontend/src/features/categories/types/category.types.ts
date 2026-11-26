@@ -8,3 +8,10 @@ export interface Category {
 export interface CategoryTreeNode extends Category {
   children: CategoryTreeNode[]
 }
+
+export interface CategoryPayload {
+  name: string
+  description: string | null
+  /** null = top-level category. */
+  parent_id: number | null
+}

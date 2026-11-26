@@ -1,6 +1,6 @@
-import { api } from '../../../../lib/axios'
-import { cleanParams } from '../../../../lib/utils'
-import type { Page } from '../../../../types/common.types'
+import { api } from '../../../lib/axios'
+import { cleanParams } from '../../../lib/utils'
+import type { Page } from '../../../types/common.types'
 import type {
   GameDetail,
   GameDetailPayload,

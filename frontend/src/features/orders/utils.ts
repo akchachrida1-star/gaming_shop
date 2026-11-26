@@ -40,3 +40,39 @@ export function formatDateTime(value: string): string {
 
 /** The forward steps an order goes through (cancelled is shown separately). */
 export const ORDER_STEPS: OrderStatus[] = ['pending', 'confirmed', 'processing', 'shipped', 'delivered']
+
+export const ORDER_STATUSES: OrderStatus[] = [...ORDER_STEPS, 'cancelled']
+
+/** Mirrors the API (ALLOWED_TRANSITIONS): the API stays the judge, this only decides which buttons to show. */
+export const NEXT_ORDER_STATUSES: Record<OrderStatus, OrderStatus[]> = {
+  pending: ['confirmed', 'cancelled'],
+  confirmed: ['processing', 'cancelled'],
+  processing: ['shipped', 'cancelled'],
+  shipped: ['delivered'],
+  delivered: [],
+  cancelled: [],
+}
+
+export const NEXT_PAYMENT_STATUSES: Record<PaymentStatus, PaymentStatus[]> = {
+  pending: ['paid', 'failed'],
+  paid: ['refunded'],
+  failed: [],
+  refunded: [],
+}
+
+/** Button text for moving an order forward. */
+export const ORDER_ACTION_LABEL: Record<OrderStatus, string> = {
+  pending: 'Back to pending',
+  confirmed: 'Confirm order',
+  processing: 'Start processing',
+  shipped: 'Mark as shipped',
+  delivered: 'Mark as delivered',
+  cancelled: 'Cancel order',
+}
+
+export const PAYMENT_ACTION_LABEL: Record<PaymentStatus, string> = {
+  pending: 'Back to pending',
+  paid: 'Mark as paid',
+  failed: 'Mark as failed',
+  refunded: 'Refund',
+}

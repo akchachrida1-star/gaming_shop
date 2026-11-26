@@ -4,3 +4,9 @@ export interface Platform {
   manufacturer: string | null
   description: string | null
 }
+
+export interface PlatformPayload {
+  name: string
+  manufacturer: string | null
+  description: string | null
+}

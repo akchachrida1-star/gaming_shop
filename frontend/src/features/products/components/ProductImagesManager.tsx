@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { Button } from '../../../../components/ui/Button'
-import { ErrorMessage } from '../../../../components/ui/ErrorMessage'
-import { Input } from '../../../../components/ui/Input'
-import { getErrorMessage, resolveImageUrl } from '../../../../lib/utils'
+import { Button } from '../../../components/ui/Button'
+import { ErrorMessage } from '../../../components/ui/ErrorMessage'
+import { Input } from '../../../components/ui/Input'
+import { getErrorMessage, resolveImageUrl } from '../../../lib/utils'
 import {
   useAddProductImage,
   useDeleteProductImage,

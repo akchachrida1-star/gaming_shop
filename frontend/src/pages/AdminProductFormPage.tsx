@@ -9,12 +9,12 @@ import {
   productToForm,
   toProductPayload,
   type ProductFormValues,
-} from '../features/admin/products/adminForm'
-import { GameDetailForm } from '../features/admin/products/components/GameDetailForm'
-import { ProductForm } from '../features/admin/products/components/ProductForm'
-import { ProductImagesManager } from '../features/admin/products/components/ProductImagesManager'
-import { useAdminProduct } from '../features/admin/products/hooks/useAdminProducts'
-import { useCreateProduct, useUpdateProduct } from '../features/admin/products/hooks/useProductMutations'
+} from '../features/products/adminForm'
+import { GameDetailForm } from '../features/products/components/GameDetailForm'
+import { ProductForm } from '../features/products/components/ProductForm'
+import { ProductImagesManager } from '../features/products/components/ProductImagesManager'
+import { useAdminProduct } from '../features/products/hooks/useAdminProducts'
+import { useCreateProduct, useUpdateProduct } from '../features/products/hooks/useProductMutations'
 import { getErrorMessage } from '../lib/utils'
 
 /** /admin/products/new creates; /admin/products/:productId edits (+ images and game details). */
