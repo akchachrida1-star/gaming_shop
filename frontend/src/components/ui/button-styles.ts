@@ -5,14 +5,16 @@ export type ButtonSize = 'sm' | 'md' | 'lg'
 
 const base =
   'inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-colors ' +
-  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400 ' +
   'disabled:cursor-not-allowed disabled:opacity-50'
 
 const variants: Record<ButtonVariant, string> = {
-  primary: 'bg-indigo-500 text-white hover:bg-indigo-400',
-  secondary: 'border border-slate-700 bg-slate-900 text-slate-100 hover:bg-slate-800',
-  ghost: 'text-slate-300 hover:bg-slate-800 hover:text-white',
-  danger: 'bg-red-600 text-white hover:bg-red-500',
+  primary: 'bg-primary text-white hover:bg-primary-hover disabled:hover:bg-primary',
+  secondary:
+    'border border-border-strong bg-surface text-text-primary hover:bg-surface-muted disabled:hover:bg-surface',
+  ghost: 'text-text-secondary hover:bg-primary-soft hover:text-primary-hover',
+  // outlined, not solid: with a red brand a solid red "Delete" would look like the main action
+  danger:
+    'border border-danger/50 bg-surface text-danger-text hover:bg-danger-soft disabled:hover:bg-surface',
 }
 
 const sizes: Record<ButtonSize, string> = {
