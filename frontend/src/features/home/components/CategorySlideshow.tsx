@@ -2,7 +2,10 @@ import { useEffect, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { useCategoryTree } from '../../categories/hooks/useCategories'
 import { cn } from '../../../lib/utils'
-
+import consoleImage from "../../../assets/images/consoles.png"
+import videoGames from "../../../assets/images/videogames.png"
+import pccomponents from "../../../assets/images/pcComponents.png"
+import gamingPc from "../../../assets/images/gamingPC.png"
 interface SlideConfig {
   /** Name of the TOP-LEVEL category it links to (matched ignoring case). */
   category: string
@@ -37,7 +40,7 @@ function Icon({ children }: { children: ReactNode }) {
 const SLIDES: SlideConfig[] = [
   {
     category: 'Video Games',
-    image: 'https://picsum.photos/seed/gaming-controller/1600/700',
+    image: videoGames,
     title: 'Video games',
     text: 'The latest releases for PlayStation, Xbox, Nintendo and PC.',
     cta: 'Shop video games',
@@ -53,7 +56,7 @@ const SLIDES: SlideConfig[] = [
   },
   {
     category: 'Consoles',
-    image: 'https://picsum.photos/seed/game-console/1600/700',
+    image: consoleImage,
     title: 'Consoles',
     text: 'PlayStation, Xbox and Nintendo, plus controllers and accessories.',
     cta: 'Shop consoles',
@@ -69,7 +72,7 @@ const SLIDES: SlideConfig[] = [
   },
   {
     category: 'Computers',
-    image: 'https://picsum.photos/seed/gaming-pc/1600/700',
+    image: gamingPc,
     title: 'Gaming PCs & laptops',
     text: 'Ready-to-play machines and workstations for every budget.',
     cta: 'Shop computers',
@@ -83,7 +86,7 @@ const SLIDES: SlideConfig[] = [
   },
   {
     category: 'Components',
-    image: 'https://picsum.photos/seed/computer-hardware/1600/700',
+    image: pccomponents,
     title: 'PC components',
     text: 'Graphics cards, processors, RAM and storage to build or upgrade.',
     cta: 'Shop components',
